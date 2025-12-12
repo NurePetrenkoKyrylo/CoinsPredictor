@@ -1,0 +1,31 @@
+paths:
+  raw_data: "data/raw/crypto_raw.csv"
+  processed_data: "data/processed/crypto_processed.csv"
+  features_data: "data/processed/crypto_features.csv"
+  model_dir: "data/models"
+  model_file: "data/models/crypto_rf_model.joblib"
+
+data:
+  api_base_url: "https://api.coingecko.com/api/v3"
+  coin_id: "bitcoin"          # id на CoinGecko
+  vs_currency: "usd"
+  days: 365                   # за скільки днів тягнути історію (макс 365 у цьому демо)
+  interval: "daily"
+
+features:
+  target_horizon_days: 1
+  ma_windows: [5, 10, 20]
+  rsi_period: 14
+  volatility_window: 10
+
+model:
+  type: "random_forest"
+  params:
+    n_estimators: 200
+    max_depth: 8
+    random_state: 42
+
+training:
+  test_size: 0.2
+  shuffle: true
+  random_state: 42
